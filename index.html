@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AULABLOG 2026 - Guía Interactiva Antequera</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --accent-bg: #fef3c7;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .container {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .telegram-banner {
+            background-color: #e0f2fe;
+            border-left: 4px solid var(--primary-light);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: #0369a1;
+        }
+
+        .telegram-banner a {
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .route-section {
+            margin-bottom: 12px;
+            padding-left: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .route-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .route-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .badge-exit {
+            background-color: var(--accent-bg);
+            color: #92400e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .parking-type {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .parking-day {
+            background-color: #fef2f2;
+            border: 1px dashed #f87171;
+            color: #991b1b;
+        }
+
+        .parking-weekend {
+            background-color: #f0fdf4;
+            border: 1px dashed #4ade80;
+            color: #166534;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f5f9;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 6px;
+            border: 1px solid var(--border);
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .map-btn:active {
+            background-color: var(--border);
+        }
+
+        .schedule-item {
+            display: flex;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .time-box {
+            min-width: 85px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--primary);
+            background: #eff6ff;
+            padding: 4px 6px;
+            border-radius: 6px;
+            text-align: center;
+            align-self: flex-start;
+            margin-right: 12px;
+        }
+
+        .event-details {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .event-title {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .event-location {
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .theme-alert {
+            background: linear-gradient(to right, #fff7ed, #ffedd5);
+            border: 1px solid #fed7aa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #c2410c;
+            font-weight: 600;
+        }
+
+        nav.nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            z-index: 200;
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .nav-item .icon {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 700;
+            background-color: #f8fafc;
+        }
+
+        .nav-item.active .icon {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AULABLOG 2026</h1>
+        <p>Antequera • Guía Logística Interactiva</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- TELEGRAM BANNER -->
+        <div class="telegram-banner">
+            📢 <strong>Canal de Telegram Obligatorio:</strong> Cualquier cambio de última hora se notificará exclusivamente por aquí. <a href="https://t.me/+So4J_5dAlvdlNTE0" target="_blank">Unirse al canal</a>
+        </div>
+
+        <!-- TAB: LOGISTICA -->
+        <div id="logistica" class="tab-content active">
+            
+            <div class="card">
+                <div class="card-title">🚗 Llegada en Coche</div>
+                
+                <div class="route-section">
+                    <div class="route-title">Desde Sevilla o Granada</div>
+                    <div class="route-desc">Sigue la autovía transversal <strong>A-92</strong> hasta tomar la <span class="badge-exit">Salida 149</span> (Antequera / El Romeral). Continúa por la A-7281 directo al casco histórico.</div>
+                </div>
+
+                <div class="route-section">
+                    <div class="route-title">Desde Córdoba</div>
+                    <div class="route-desc">Desciende por la autovía <strong>A-45</strong> y toma la <span class="badge-exit">Salida 102</span> o <span class="badge-exit">Salida 107</span> (enlace N-331 / A-7281 hacia el centro).</div>
+                </div>
+
+                <div class="route-section">
+                    <div class="route-title">Desde Málaga</div>
+                    <div class="route-desc">Asciende por la <strong>A-45</strong>. Puedes tomar la <span class="badge-exit">Salida 102</span> o enlazar más adelante con la A-92 (dirección Sevilla) para tomar inmediatamente la <span class="badge-exit">Salida 149</span>.</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🅿️ Zonas de Aparcamiento</div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">La zona histórica es un laberinto medieval. Sigue esta estrategia:</p>
+                
+                <div class="parking-type parking-day">
+                    <strong>📍 De día / Check-in rápido:</strong> Entorno de <strong>La Moraleja</strong>. Parkings descubiertos, libres y sin vigilancia. Muy cercanos al Hotel Coso Viejo, idóneos para descargar maletas, aunque ofrecen menor seguridad a largo plazo.
+                </div>
+
+                <div class="parking-type parking-weekend">
+                    <strong>📍 Estacionamiento de Fin de Semana:</strong> Entorno de <strong>Plaza Castilla</strong> o <strong>Plaza de Toros</strong>. Zonas más periféricas, amplias y seguras. Recomendado dejar el coche aquí fijamente, ya que Antequera se recorre a pie (máx. 15-20 min a cualquier punto).
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🚆 Llegada en Tren</div>
+                
+                <div class="route-section" style="border-left-color: #ef4444;">
+                    <div class="route-title">Estación Antequera AV</div>
+                    <div class="route-desc">Estación de Alta Velocidad situada <strong>en las afueras</strong> de la ciudad (no en el casco urbano). Se requiere trayecto corto en taxi para llegar al hotel.</div>
+                    <a class="map-btn" href="https://maps.google.com/?q=Estacion+Antequera+AV" target="_blank">🗺️ Ver Ubicación</a>
+                </div>
+
+                <div class="route-section" style="border-left-color: #ef4444;">
+                    <div class="route-title">Estación Antequera Santa Ana</div>
+                    <div class="route-desc">Ubicada a casi <strong>20 kilómetros</strong> en mitad de la vega antequerana. Imprescindible tomar un taxi para trasladarse al núcleo urbano.</div>
+                    <a class="map-btn" href="https://maps.google.com/?q=Estacion+Antequera+Santa+Ana" target="_blank">🗺️ Ver Ubicación</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🏨 Campamento Base (Alojamientos)</div>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">Ubicados en el epicentro histórico (entorno del Coso Viejo y Plaza de San Sebastián) ideales para el networking:</p>
+                
+                <div class="route-section" style="border-left-color: var(--primary-light);">
+                    <div class="route-title">Hotel Coso Viejo</div>
+                    <a class="map-btn" href="https://maps.google.com/?q=Hotel+Coso+Viejo+Antequera" target="_blank">🗺️ Ubicación Maps</a>
+                </div>
+                <div class="route-section" style="border-left-color: var(--primary-light);">
+                    <div class="route-title">Hotel Infante</div>
+                    <a class="map-btn" href="https://maps.google.com/?q=Hotel+Infante+Antequera" target="_blank">🗺️ Ubicación Maps</a>
+                </div>
+                <div class="route-section" style="border-left-color: var(--primary-light);">
+                    <div class="route-title">Hotel Manzanito</div>
+                    <a class="map-btn" href="https://maps.google.com/?q=Hotel+Manzanito+Antequera" target="_blank">🗺️ Ubicación Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: VIERNES -->
+        <div id="viernes" class="tab-content">
+            <div class="card">
+                <div class="card-title">☀️ Viernes 3 de Julio - Mañana</div>
+                
+                <div class="schedule-item">
+                    <div class="time-box">09:00 - 09:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Visita al Torcal (Salida de autobuses)</div>
+                        <div class="event-location">📍 Punto de encuentro: Plaza Castilla</div>
+                        <a class="map-btn" style="padding:4px 8px; font-size:0.75rem; width:auto;" href="https://maps.google.com/?q=Plaza+Castilla+Antequera" target="_blank">Ver Plaza Castilla</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">12:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Salida del Torcal</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">12:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Almuerzo de Bienvenida</div>
+                        <div class="event-location">🍴 Restaurante La Fábrica</div>
+                        <a class="map-btn" style="padding:4px 8px; font-size:0.75rem; width:auto;" href="https://maps.google.com/?q=Restaurante+La+Fabrica+Antequera" target="_blank">Ver Restaurante</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">15:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Regreso al Centro de Antequera</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🌙 Viernes 3 de Julio - Tarde / Noche</div>
+                
+                <div class="schedule-item">
+                    <div class="time-box">16:15</div>
+                    <div class="event-details">
+                        <div class="event-title">Quedada Opcional Traslado Peatonal</div>
+                        <div class="event-location">📍 Punto de encuentro: Plaza del Coso Viejo</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Para los que deseen ir caminando en grupo hacia el Museo de los Dólmenes.</div>
+                        <a class="map-btn" style="padding:4px 8px; font-size:0.75rem; width:auto;" href="https://maps.google.com/?q=Plaza+del+Coso+Viejo+Antequera" target="_blank">Ver Coso Viejo</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">16:30 - 17:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Acreditaciones e Inscripciones</div>
+                        <div class="event-location">🏛️ Museo de los Dólmenes de Antequera</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Si vienes directo en coche, ve directo al museo.</div>
+                        <a class="map-btn" style="padding:4px 8px; font-size:0.75rem; width:auto;" href="https://maps.google.com/?q=Museo+de+los+Dolmenes+de+Antequera" target="_blank">Ver Museo Dólmenes</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">17:30 - 18:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Acto de Inauguración Oficial</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">18:15</div>
+                    <div class="event-details">
+                        <div class="event-title">Comienzo de la Mesa Redonda</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">19:25</div>
+                    <div class="event-details">
+                        <div class="event-title">Dinámica: Elección de Temáticas</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">20:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Visita Guiada a los Dólmenes</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">21:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Cena del Viernes</div>
+                        <div class="event-location">🍴 Restaurante "La Mariquilla"</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Traslado: paseo de 15 minutos o en coche aparcando cerca del IES Los Colegiales.</div>
+                        <a class="map-btn" style="padding:4px 8px; font-size:0.75rem; width:auto;" href="https://maps.google.com/?q=Restaurante+La+Mariquilla+Antequera" target="_blank">Ver Restaurante</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: SABADO -->
+        <div id="sabado" class="tab-content">
+            <div class="card">
+                <div class="card-title">☀️ Sábado 4 de Julio - Mañana</div>
+                
+                <div class="schedule-item">
+                    <div class="time-box">09:45</div>
+                    <div class="event-details">
+                        <div class="event-title">Punto de Encuentro Matutino</div>
+                        <div class="event-location">📍 Plaza del Coso Viejo</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">09:55</div>
+                    <div class="event-details">
+                        <div class="event-title">Explicación de la Dinámica y Grupos</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">10:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Entrada al Museo por Grupos</div>
+                        <div class="event-location">🏛️ Museo de la Ciudad de Antequera (MVCA)</div>
+                        <a class="map-btn" style="padding:4px 8px; font-size:0.75rem; width:auto;" href="https://maps.google.com/?q=Museo+de+la+Ciudad+de+Antequera" target="_blank">Ver MVCA</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">11:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Salida del Museo y Foto Oficial</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">11:30 - 12:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Traslado y Desayuno Pedagógico</div>
+                        <div class="event-location">🏫 IES Los Colegiales</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Elección de representantes para los talleres de la tarde.</div>
+                        <a class="map-btn" style="padding:4px 8px; font-size:0.75rem; width:auto;" href="https://maps.google.com/?q=IES+Los+Colegiales+Antequera" target="_blank">Ver IES Los Colegiales</a>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">12:30 - 14:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Primer Taller (Todos los grupos juntos)</div>
+                        <div class="event-location">🏫 IES Los Colegiales</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">14:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Almuerzo del Sábado</div>
+                        <div class="event-location">🍴 Restaurante La Fábrica</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">16:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Traslado de regreso al Centro</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🌙 Sábado 4 de Julio - Tarde / Noche</div>
+                
+                <div class="schedule-item">
+                    <div class="time-box">17:00 - 18:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Sesiones de Talleres Prácticos</div>
+                        <div class="event-location">🏫 IES Los Colegiales</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">18:30 - 20:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Dinámica de Grupos</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Construcción colectiva: Los Tres Pilares del Manifiesto.</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">21:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Cena de Gala Aulablog</div>
+                        <div class="event-location">🍴 Restaurante "La Mariquilla"</div>
+                        <div class="theme-alert">
+                            🏛️ CENA TEMÁTICA: ANTEQUERA ROMANA<br>
+                            ¡Prepara tu toga o túnica y saca a relucir tu retórica senatorial para revivir la antigua Antikaria!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: DOMINGO -->
+        <div id="domingo" class="tab-content">
+            <div class="card">
+                <div class="card-title">☀️ Domingo 5 de Julio - Clausura</div>
+                
+                <div class="schedule-item">
+                    <div class="time-box">10:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Punto de Quedada General</div>
+                        <div class="event-location">📍 Plaza del Coso Viejo</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Para traslado peatonal hacia el museo. Si vas directo en coche, ve directo al Museo de los Dólmenes.</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">10:30 - 11:10</div>
+                    <div class="event-details">
+                        <div class="event-title">Puesta en común de propuestas de grupo</div>
+                        <div class="event-location">🏛️ Museo de los Dólmenes</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">11:15 - 11:45</div>
+                    <div class="event-details">
+                        <div class="event-title">Bautizos y Confirmaciones Aulablogueras</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">11:45 - 12:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Espacio especial: Docentes de Valencia y Asturias</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">12:00 - 13:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Mesa Redonda de Propuestas</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-style:italic;">Intervienen: José Antonio Fragha Moleiro, Jesús Rodríguez Sánchez y Francisco Javier Fernández Franco.</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">13:10 - 13:20</div>
+                    <div class="event-details">
+                        <div class="event-title">Entrega del Premio Sekeirox</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">13:20 - 13:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Entrega de testigo al próximo encuentro</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">13:30 - 13:45</div>
+                    <div class="event-details">
+                        <div class="event-title">Clausura del Encuentro</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">13:45 - 14:00</div>
+                    <div class="event-details">
+                        <div class="event-title">Polka Final Colectiva</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item">
+                    <div class="time-box">14:30</div>
+                    <div class="event-details">
+                        <div class="event-title">Almuerzo de Despedida</div>
+                        <div class="event-location">🍴 Restaurante La Fábrica</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Desplazamiento a cargo de cada participante.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="nav-bar">
+        <button class="nav-item active" onclick="switchTab(event, 'logistica')">
+            <span class="icon">📍</span>
+            Logística
+        </button>
+        <button class="nav-item" onclick="switchTab(event, 'viernes')">
+            <span class="icon">🗓️</span>
+            Viernes
+        </button>
+        <button class="nav-item" onclick="switchTab(event, 'sabado')">
+            <span class="icon">🏛️</span>
+            Sábado
+        </button>
+        <button class="nav-item" onclick="switchTab(event, 'domingo')">
+            <span class="icon">👋</span>
+            Domingo
+        </button>
+    </nav>
+
+    <script>
+        function switchTab(event, tabId) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
